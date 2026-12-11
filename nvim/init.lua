@@ -268,6 +268,7 @@ now(function()
       { 'ts_ls' },
       { 'tinymist', { settings = { exportPdf = 'onSave' } } },
       { 'zls' },
+      { 'quint', { cmd = { 'quint-language-server', '--stdio' }, filetypes = { 'quint' }, root_markers = { '.git' } } },
       { 'rust_analyzer', { settings = { ['rust-analyzer'] = { cargo = { targetDir = true } } } } },
     }
   )

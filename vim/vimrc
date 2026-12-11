@@ -29,6 +29,7 @@ Plug 'tpope/vim-fugitive'
 Plug 'lervag/vimtex'
 Plug 'ziglang/zig.vim'
 Plug 'rust-lang/rust.vim'
+Plug 'quint-co/quint', { 'rtp': 'editor-plugins/vim' }
 
 call plug#end()
 
@@ -106,6 +107,7 @@ augroup indent
     au FileType terraform   setl ts=2 sts=2 sw=2
     au FileType kotlin      setl ts=4 sts=4 sw=4
     au FileType nix         setl ts=2 sts=2 sw=2
+    au FileType quint       setl ts=2 sts=2 sw=2 cms=//\ %s
 augroup END
 
 augroup formatter
@@ -216,6 +218,9 @@ augroup END
 " ---- Plugin Configuration {{{
 augroup plugins
     au!
+    " quint only has a bare syntax file, not a proper plugin.
+    au BufNewFile,BufRead *.qnt setf quint
+    au Syntax quint runtime quint.vim
 augroup END
 
 " git-messenger

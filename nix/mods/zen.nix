@@ -5,7 +5,8 @@
   ...
 }:
 let
-  zenConfigDir = if pkgs.stdenv.isDarwin then "Library/Application Support/zen" else ".zen";
+  zenConfigDir =
+    if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support/zen" else ".zen";
   zenRoot = "${config.home.homeDirectory}/${zenConfigDir}";
 in
 {

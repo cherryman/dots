@@ -22,8 +22,9 @@ agents MUST NOT commit on my behalf unless asked.
 
 ## Attribution on GitHub comments
 
-Anything an agent posts to GitHub under my account (PR and issue comments, review comments,
-review summaries, replies to bots) uses this schema:
+Anything an agent posts to GitHub under my account (PR descriptions, PR
+comments, issue comments, review comments, review summaries, replies to
+bots, etc.) uses this schema:
 
     > [!NOTE]\n> 🤖 **<model> <verb> on behalf of Sheheryar**\n\n<body>[\n\n---<edits>]
 

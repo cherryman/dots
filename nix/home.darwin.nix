@@ -14,19 +14,17 @@ in
     aerospace
     alt-tab-macos
     anki-bin
+    pkgs-unstable.antigravity-hub
     audacity
     discord
     emacs
     imhex
     maccy
     mpv-unwrapped
-    pkgs-unstable.rapidraw
     raycast
     slack
     thunderbird-latest-unwrapped
     utm
-    # https://github.com/NixOS/nixpkgs/issues/514738
-    pkgs-unstable.zathura
     zotero
 
     (pkgs.callPackage ./pkgs/yubico/yubico-authenticator.nix { })

@@ -4,6 +4,11 @@
   nix.enable = false;
 
   nixpkgs.config.allowUnfree = true;
+  # zotero 10 still embeds firefox esr 140 (eol 2026-10-13). remove once
+  # zotero moves to a supported esr.
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   # see `darwin-rebuild changelog` before changing.
@@ -24,16 +29,17 @@
     casks = [
       "breaktimer"
       "chatgpt"
+      "claude"
       "karabiner-elements"
       "krita"
       "mixed-in-key"
-      "mixed-in-key-live"
       "obsidian"
       "protonvpn"
       "rekordbox"
       "spotify"
       "tailscale-app"
       "todoist-app"
+      "willow-voice"
       "zen"
     ];
   };

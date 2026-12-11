@@ -31,7 +31,7 @@ in
 
   # read release notes before updating.
   # https://nix-community.github.io/home-manager/release-notes.xhtml
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
     # unfortunately difficult to run anything with hardware accel.
@@ -40,8 +40,8 @@ in
     babelfish
     basedpyright
     biber
-    biff
     bitwarden-cli
+    bttf
     bun
     cachix
     carapace
@@ -85,7 +85,7 @@ in
     ncdu
     pkgs-unstable.neovim-unwrapped # 0.12.5
     nix-index-unwrapped
-    nixfmt-rfc-style
+    nixfmt
     nixos-generators
     nixpkgs-review
     nodejs
@@ -173,6 +173,7 @@ in
 
     (pkgs.callPackage ./pkgs/ipsw.nix { })
     (pkgs.callPackage ./pkgs/amp-cli.nix { })
+    (pkgs.callPackage ./pkgs/quint-language-server.nix { })
     (pkgs.callPackage ./pkgs/yubico/yubikey-manager.nix { })
     (pkgs.callPackage ./pkgs/yubico/yubico-piv-tool.nix { })
 
