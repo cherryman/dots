@@ -5,6 +5,12 @@ preserves its structure (making it easier to reason about), rather
 explaining it in prose and having me reconstruct it. use prose to
 explain rationale and implications.
 
+## tooling
+
+prefer jj (jujutsu) over git, unless the reposity is only configured
+for git (i.e. lacks `.jj/`). workspaces for a repo that are maintained
+by an agent are at `<root>/.ws/<slug>`
+
 ## commits
 
 commits made by an agent must include an `Assisted-by` tag in the following format:

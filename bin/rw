@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+usage() {
+    echo 'usage: rw [--no-select] <slug> [revision]   (default: trunk(), @ for current work)' >&2
+    exit 2
+}
+
+select_session=yes
+if [ "${1-}" = --no-select ]; then
+    select_session=no
+    shift
+fi
+[ "$#" -le 2 ] || usage
+case ${1-} in
+    ''|[!a-zA-Z0-9]*|*[!a-zA-Z0-9._-]*) usage ;;
+esac
+
+rex="${REX_BIN_DIR:?run rw inside Rex}/rex"
+[ -x "$rex" ] || { echo "rw: cannot execute $rex" >&2; exit 1; }
+
+root=$(jj workspace root --name default)
+dir="$root/.ws/$1"
+mkdir -p "$root/.ws"
+jj workspace add -r "${2:-trunk()}" "$dir"
+
+session=$("$rex" new "$1" -c "$dir")
+if [ "$select_session" = no ]; then
+    echo "$session"
+    exit 0
+fi
+"$rex" 'do' session.select session_id="$session"

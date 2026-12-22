@@ -1,5 +1,6 @@
 .notes.md
 .local
+.ws/
 
 ### Vim
 [._]*.s[a-v][a-z]
