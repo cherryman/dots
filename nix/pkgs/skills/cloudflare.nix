@@ -6,13 +6,13 @@
 # output layout is `$out/<skill>/SKILL.md`.
 stdenvNoCC.mkDerivation {
   pname = "cloudflare-skills";
-  version = "0-unstable-2026-11-10";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "cloudflare";
     repo = "skills";
-    rev = "cbf893b954222276bf1af57e5f23379231e0efb9";
-    hash = "sha256-m/2XzXQ6/gGzeWrdFsnUy7OjHAvKb+a0Q4NjZ868Bdc=";
+    rev = "632f781b4a1f889050af7dbf70e83375135ba1ad";
+    hash = "sha256-++FkCxzb9u3upAcR3PGt2Ial12xvjAn5JQ7yDwUA7ho=";
   };
 
   dontConfigure = true;

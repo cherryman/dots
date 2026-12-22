@@ -37,6 +37,7 @@ in
     # unfortunately difficult to run anything with hardware accel.
     # https://github.com/nix-community/nixGL/issues/114
 
+    awscli2
     babelfish
     basedpyright
     biber
@@ -77,6 +78,7 @@ in
     irssi
     inshellisense
     jq
+    jujutsu
     just
     kotlin-language-server
     ktfmt
@@ -172,8 +174,8 @@ in
     })
 
     (pkgs.callPackage ./pkgs/ipsw.nix { })
-    (pkgs.callPackage ./pkgs/amp-cli.nix { })
     (pkgs.callPackage ./pkgs/quint-language-server.nix { })
+    (pkgs.callPackage ./pkgs/1password/1password-cli.nix { })
     (pkgs.callPackage ./pkgs/yubico/yubikey-manager.nix { })
     (pkgs.callPackage ./pkgs/yubico/yubico-piv-tool.nix { })
 

@@ -15,12 +15,12 @@
 }:
 buildPythonPackage rec {
   pname = "pyrekordbox";
-  version = "0.4.4";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-i9tZ98RcdDvSAhYTpyYEt2BwktOG4l8gzOeK3+ML+aQ=";
+    hash = "sha256-SlGBqy2fDHMWm6jAS6hUuOeGJR3lim01phDU0Ex+WIU=";
   };
 
   # obsolete plugin, merged into setuptools-scm 7.

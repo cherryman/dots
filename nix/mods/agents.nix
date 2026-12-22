@@ -55,7 +55,7 @@ let
   ];
 
   instructionFiles = map (
-    path: lib.nameValuePair path { source = ../../AGENTS.md; }
+    path: lib.nameValuePair path { source = ../../agents/AGENTS.md; }
   ) instructionPaths;
 in
 {

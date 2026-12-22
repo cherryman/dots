@@ -7,7 +7,7 @@
 yubikey-manager.overridePythonAttrs (old: rec {
   version = "5.9.2";
 
-  src = callPackage ./fetch-verified.nix { } {
+  src = callPackage ../fetch-verified.nix { } {
     url = "https://developers.yubico.com/yubikey-manager/Releases/yubikey_manager-${version}.tar.gz";
     hash = "sha256-lYTHN3RJ5khxQNpsPxOiieYYsAI8hBS+kcHCEvzjxHM=";
     sigHash = "sha256-OHlu9uI0GaOLhhfPFFCKpo35ook/7OvuQO7qEmzuCc0=";

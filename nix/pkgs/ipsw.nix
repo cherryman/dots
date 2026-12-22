@@ -7,18 +7,22 @@
 }:
 let
   # watch out for the stale tags! v18..=v29 are >4yr old.
-  version = "3.1.591";
+  version = "3.1.763";
 in
 buildGoModule {
   src = fetchFromGitHub {
     owner = "blacktop";
     repo = "ipsw";
     rev = "v${version}";
-    sha256 = "sha256-Y5sUXbRPRtKe8R0rYYfJRfFkbv0W/87KyYJztgcWu5s=";
+    sha256 = "sha256-1nW4jkbOC2AVlaOGzMNXUMNPXmJjenIPvOp+41wMW5w=";
   };
   inherit version;
   pname = "ipsw";
-  vendorHash = "sha256-j7sptEtkbCzztF7D2kW69CKIRPev3kvRHycVq2abeeY";
+  # upstream has build-tagged files (`sandbox`, `ipsw_rd`, etc.) importing
+  # closed-source `pkg/{ext,sandbox}` absent from public clones, which breaks
+  # `go mod vendor`; `proxyVendor` uses `go mod download` instead.
+  proxyVendor = true;
+  vendorHash = "sha256-2UMe20Kc0nss+SR1EHWwWN+4O4TpT8vljxo7EATdjCs=";
 
   subPackages = [
     "cmd/ipsw"

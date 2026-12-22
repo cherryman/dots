@@ -31,6 +31,8 @@ XDGC_TARGETS	= mpv          \
 		  fish         \
 		  ghostty      \
 		  xonsh        \
+		  rex          \
+		  jj           \
 		  git
 
 .PHONY: $(XDGC_TARGETS)

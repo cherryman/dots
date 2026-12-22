@@ -1,35 +1,19 @@
-commits made by an agent must include an `Assisted-by` tag in the following format:
+## updating deps
 
-```
-Assisted-by: AGENT_NAME:MODEL_VERSION
-```
+when asked to update deps:
 
-where:
+`nix flake update` of course. this usually causes several packages to
+break, especially on macos. here, i usually try to do a build and
+incrementally patch whatever is needed. ideally, find all broken
+packages, causes, and let me triage.
 
-    AGENT_NAME is the name of the AI tool or framework
-    MODEL_VERSION is the specific model version used
+if a new nixpkgs, home-manager, andor nix-darwin version is out, ask me
+about updating them.
 
-examples:
+bump pinned packages under `nix/pkgs/`. the derivations have
+details you need to know what to do. if update derivations, make sure
+they are also self-contained!
 
-```
-Assisted-by: Claude:claude-3-opus
-Assisted-by: Codex:gpt-5.6-sol
-```
-
-agents MUST NOT add `Co-authored-by` or `Signed-off-by` tags.
-
-agents MUST NOT commit on my behalf unless asked.
-
-## Attribution on GitHub comments
-
-Anything an agent posts to GitHub under my account (PR descriptions, PR
-comments, issue comments, review comments, review summaries, replies to
-bots, etc.) uses this schema:
-
-    > [!NOTE]\n> 🤖 **<model> <verb> on behalf of Sheheryar**\n\n<body>[\n\n---<edits>]
-
-- `<model>`: human-readable name and version, e.g. `Claude Opus 5.5`
-- `<verb>`: `responding` when replying in an existing thread, otherwise `writing`
-- A bot command (e.g. `@coderabbitai review`) goes in `<body>` like any other text
-- `<edits>`: one `\n🤖 *Updated by <model>: <one-line summary>*` per agent edit, oldest first.
-  The first edit adds the `---` separator. Later edits append a line below it.
+remind me to disable app management tcc after i do a rebuild (on macos)!
+i usually only enable it for the rebuild to go through, and then disable
+it afterwards
